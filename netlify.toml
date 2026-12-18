@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The live API: numbers set here show in the Insights tab on the live website
+  VITE_API_BASE_URL = "https://lightslategray-shrew-839751.hostingersite.com/api/v1"
+
+# A private admin tool: keep it out of search engines
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
